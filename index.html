@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Marley's Pet Profile – Pet Circle (V5b)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ── Figma Design Tokens ───────────────────────────────── */
+  :root {
+    /* Text */
+    --text-primary: #04474d;
+    --text-secondary: #24292d;
+    --text-accent-1: #007484;
+    --text-inverse: #ffffff;
+
+    /* Background */
+    --bg-default: #ffffff;
+    --bg-neutral-25: #fafafa;
+    --bg-selection-filled: #e6fdff;
+    --bg-add-to-cart: #ff00f7;
+
+    /* Border */
+    --border-default: #e2e3e4;
+    --border-selection-selected: #007484;
+    --border-selection-default: #c8c9ca;
+    --border-add-to-cart: #ff00f7;
+
+    /* Radius */
+    --radius-button: 8px;
+
+    /* Sizing */
+    --size-0: 0px;
+    --size-4: 4px;
+    --size-8: 8px;
+    --size-16: 16px;
+
+    /* Page-level */
+    --navy: #04474d;
+    --promo-cyan: #80f5fb;
+    --teal: #00b2a9;
+    --teal-dark: #009e96;
+    --hot-pink: #e4006d;
+    --page-bg: #f7f7f7;
+
+    /* Badges */
+    --promo-red: #cc220a;
+    --badge-sale: #e4006d;
+    --badge-teal: #007484;
+    --badge-unavailable: #999999;
+    --badge-clearance: #ff6b00;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--page-bg);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { text-decoration: none; }
+
+  /* ── Top Promo Bar ─────────────────────────────────────── */
+  .promo-bar {
+    background: var(--promo-cyan);
+    color: var(--text-primary);
+    text-align: center;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+  }
+  .promo-bar .sep {
+    opacity: 0.4;
+  }
+
+  /* ── Main Nav ──────────────────────────────────────────── */
+  .main-nav {
+    background: var(--navy);
+    padding: 20px 0;
+  }
+  .main-nav-inner {
+    max-width: 1536px;
+    margin: 0 auto;
+    padding: 0 32px;
+    box-sizing: content-box;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 32px;
+  }
+  .logo {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+  }
+  .logo img {
+    width: 148px;
+    height: 34px;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .nav-link {
+    color: var(--text-inverse);
+    font-size: 16px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .nav-link:hover { opacity: 0.85; }
+  .search-bar {
+    flex: 1;
+    max-width: 400px;
+    background: var(--bg-default);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    padding: 10px 14px;
+    gap: 8px;
+  }
+  .search-bar span { color: var(--border-selection-default); font-size: 14px; flex: 1; }
+  .nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-shrink: 0;
+  }
+  .nav-icon {
+    text-align: center;
+    color: var(--text-inverse);
+    cursor: pointer;
+    position: relative;
+  }
+  .nav-icon .label { font-size: 10px; margin-top: 2px; }
+  .cart-badge {
+    position: absolute;
+    top: -6px;
+    right: -8px;
+    background: var(--hot-pink);
+    color: var(--text-inverse);
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    font-size: 10px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ── Delivery Bar ──────────────────────────────────────── */
+  .delivery-bar {
+    padding: 8px 24px;
+    border-bottom: 1px solid var(--border-default);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    background: var(--bg-default);
+  }
+  .delivery-bar .left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .delivery-bar .left strong { font-weight: 600; }
+  .delivery-bar .left a { color: var(--text-accent-1); font-weight: 600; text-decoration: underline; }
+  .marleys-picks {
+    display: flex;
+    align-items: center;
+  }
+  .marleys-picks .pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--navy);
+    color: var(--text-inverse);
+    padding: 6px 12px 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .marleys-picks .pill .dog-icon {
+    width: 24px;
+    height: 24px;
+    background: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+  }
+
+  /* ── Main Content ──────────────────────────────────────── */
+  .main-content {
+    max-width: 1640px;
+    margin: 0 auto;
+    padding: 24px 16px;
+  }
+
+  /* ── Welcome / Hero Header ─────────────────────────────── */
+  .welcome {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  .welcome-avatars {
+    position: relative;
+    flex-shrink: 0;
+    width: 160px;
+    height: 128px;
+  }
+  .welcome-avatars .avatar-pet {
+    width: 128px;
+    height: 128px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #ffffff;
+    box-shadow: 0 1px 7px rgba(0,0,0,0.12);
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+  .welcome-avatars .avatar-vet {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #ffffff;
+    box-shadow: 0 1px 7px rgba(0,0,0,0.12);
+    position: absolute;
+    left: 94px;
+    top: 68px;
+  }
+  .welcome-text {
+    color: var(--text-primary);
+  }
+  .welcome-text h1 {
+    font-family: 'Filson Pro', 'Poppins', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 40px;
+    margin: 0 0 4px;
+  }
+  .welcome-text p {
+    font-family: 'Filson Pro', 'Poppins', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 28px;
+    margin: 0;
+    max-width: 66%;
+    color: var(--text-primary);
+  }
+
+  /* ── Tabs ──────────────────────────────────────────────── */
+  .tabs-bar {
+    display: flex;
+    gap: 24px;
+    border-bottom: 1px solid var(--border-default);
+    background: transparent;
+  }
+  .tab-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    padding: 12px 0;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--text-accent-1);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 0.15s;
+  }
+  .tab-btn:hover { opacity: 0.8; }
+  .tab-btn.active {
+    border-bottom-color: var(--text-accent-1);
+  }
+
+  /* ── Tab Description ─────────────────────────────────── */
+  .tab-description {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+    color: var(--text-primary);
+    flex: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* ── Tab Content Area ────────────────────────────────── */
+  .tab-content-area {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .carousel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    margin-top: 32px;
+  }
+
+  /* ── Carousel ──────────────────────────────────────────── */
+  .carousel-wrapper { position: relative; }
+  .carousel-nav {
+    display: flex;
+    gap: 6px;
+    padding-right: 4px;
+  }
+  .carousel-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    transition: opacity 0.15s;
+  }
+  .carousel-btn.prev { background: var(--bg-default); border: 1px solid var(--border-default); color: var(--border-selection-default); }
+  .carousel-btn.next { background: var(--teal); color: var(--text-inverse); }
+  .carousel-btn:hover { opacity: 0.85; }
+
+  .carousel-track {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding: 0 4px 8px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    scroll-behavior: smooth;
+  }
+  .carousel-track::-webkit-scrollbar { display: none; }
+
+  /* ═══════════════════════════════════════════════════════════
+     PRODUCT CARD V5 — New card design: More Info CTA
+     ═══════════════════════════════════════════════════════════ */
+  .product-card {
+    flex: 0 0 calc((100% - 48px) / 5);
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 0.5px solid var(--border-default);
+    background: var(--bg-default);
+    position: relative;
+  }
+  .card-body-link {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    cursor: pointer;
+  }
+
+  /* ── Image Area ── */
+  .card-image-area {
+    width: 100%;
+    aspect-ratio: 484 / 395;
+    background: var(--bg-neutral-25);
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .card-image-area img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+  .card-image-area .image-placeholder {
+    font-size: 64px;
+    opacity: 0.15;
+  }
+
+  .card-badges {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 1;
+  }
+  .badge {
+    padding: 2px 8px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 4px;
+    line-height: 18px;
+    display: inline-block;
+    color: var(--text-primary);
+  }
+  .badge.sale { background: #ffffff; color: var(--promo-red); border: 1px solid var(--promo-red); }
+  .badge.unavailable { background: var(--badge-unavailable); color: var(--text-inverse); }
+  .badge.exclusive { background: #e6fdff; color: var(--text-primary); }
+  .badge.buy-more { background: #f8e4e4; color: var(--promo-red); }
+  .badge.auto-delivery { background: #c7fdcf; color: var(--text-primary); }
+  .badge.clearance { background: #f8e4e4; color: var(--promo-red); }
+
+  /* ── Image Pagination Dots ── */
+  .card-image-dots {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    background: var(--bg-default);
+    padding: 8px 12px;
+    border-radius: 16px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+  }
+  .card-image-dot {
+    width: 100%;
+    flex: 1 0 0;
+    height: 4px;
+    border-radius: 16px;
+    background: var(--border-default);
+  }
+  .card-image-dot.active {
+    height: 4px;
+    background: #43757a;
+  }
+
+  /* ── Carousel Arrows ── */
+  .card-carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    opacity: 0;
+    transition: opacity 0.2s;
+    padding: 0;
+  }
+  .product-card:hover .card-carousel-arrow {
+    opacity: 1;
+  }
+  .card-carousel-arrow-left {
+    left: 16px;
+    background: #02ebfa;
+    border: 1px solid #02ebfa;
+    color: var(--text-primary);
+  }
+  .card-carousel-arrow-right {
+    right: 16px;
+    background: #02ebfa;
+    border: 1px solid #02ebfa;
+    color: var(--text-primary);
+  }
+  .card-carousel-arrow:hover {
+    opacity: 1 !important;
+    filter: brightness(0.95);
+  }
+
+  /* ── Content Area ── */
+  .card-content {
+    background: var(--bg-default);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-16);
+    flex: 1;
+    justify-content: flex-end;
+  }
+
+  /* ── Vet-informed CTA — shared base ── */
+  .vet-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 10px 12px;
+    background: var(--bg-selection-filled);
+    border: 1.5px solid var(--border-selection-selected);
+    border-radius: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 18px;
+    color: var(--text-accent-1);
+    cursor: pointer;
+    text-decoration: none;
+    position: relative;
+    transition: all 0.2s ease;
+  }
+  .vet-cta:hover { background: #cef4f7; }
+  .vet-cta img, .vet-cta .vet-avatar {
+    flex-shrink: 0;
+  }
+
+  /* ── Execution A: Vet avatar + "Vet recommended" ── */
+  .vet-cta-a .vet-avatar {
+    width: 22px; height: 22px; border-radius: 50%; object-fit: cover;
+    border: 1.5px solid var(--teal);
+  }
+
+  /* ── Execution B: Stethoscope icon + "Why our vet chose this" ── */
+  .vet-cta-b {
+    background: #ffffff;
+    border: 1.5px solid var(--border-default);
+  }
+  .vet-cta-b:hover { background: var(--bg-selection-filled); border-color: var(--border-selection-selected); }
+
+  /* ── Execution C: Vet badge/shield with checkmark ── */
+  .vet-cta-c {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--text-inverse);
+  }
+  .vet-cta-c:hover { opacity: 0.9; }
+
+  /* ── Execution D: Inline vet endorsement bar ── */
+  .vet-cta-d {
+    flex-direction: row;
+    gap: 10px;
+    padding: 8px 12px;
+    background: #f0fafa;
+    border: none;
+    border-left: 3px solid var(--teal);
+    border-radius: 0 8px 8px 0;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-align: left;
+    justify-content: flex-start;
+  }
+  .vet-cta-d .vet-avatar {
+    width: 28px; height: 28px; border-radius: 50%; object-fit: cover;
+    border: 1.5px solid var(--teal);
+  }
+  .vet-cta-d strong { color: var(--text-accent-1); font-weight: 700; }
+  .vet-cta-d:hover { background: #e0f5f5; }
+
+  /* ── Execution E: Pill-style "Vet pick" tag + subtle CTA ── */
+  .vet-cta-e-wrap {
+    display: flex; flex-direction: column; gap: 6px; width: 100%;
+  }
+  .vet-pick-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    align-self: flex-start;
+    padding: 3px 10px; border-radius: 20px;
+    background: var(--teal); color: var(--text-inverse);
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .vet-cta-e {
+    background: transparent;
+    border: 1px dashed var(--border-selection-selected);
+    font-size: 12px;
+    color: var(--text-accent-1);
+  }
+  .vet-cta-e:hover { background: var(--bg-selection-filled); border-style: solid; }
+
+  /* ── Card Reveal Overlay (covers full card on click) ── */
+  .card-reveal-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: var(--bg-default);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 28px 16px;
+    gap: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 10;
+  }
+  .card-reveal-overlay.visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .reveal-close {
+    position: absolute; top: 16px; right: 16px;
+    width: 32px; height: 32px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; border: none; background: var(--bg-neutral-25);
+    border-radius: 50%; color: var(--text-secondary);
+    transition: background 0.15s;
+    z-index: 1;
+  }
+  .reveal-close:hover { background: var(--border-default); }
+  .reveal-title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--text-accent-1);
+    text-align: center;
+  }
+  .reveal-text {
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--text-secondary);
+    text-align: center;
+    margin: 0;
+  }
+  .reveal-ctas {
+    display: flex; flex-direction: row; gap: 8px;
+    width: 100%; max-width: 280px; margin-top: 6px;
+  }
+  .reveal-cta-secondary {
+    display: flex; align-items: center; justify-content: center;
+    flex: 1; padding: 10px 10px; border-radius: 8px;
+    border: 1.5px solid var(--text-accent-1); background: transparent;
+    font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 12px;
+    line-height: 16px; color: var(--text-accent-1); text-decoration: none;
+    cursor: pointer; transition: opacity 0.15s;
+  }
+  .reveal-cta-secondary:hover { opacity: 0.8; }
+  .reveal-cta-primary {
+    display: flex; align-items: center; justify-content: center;
+    flex: 1; padding: 10px 10px; border-radius: 8px;
+    border: none; background: #ff00f7;
+    font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 12px;
+    line-height: 16px; color: var(--text-inverse); text-decoration: none;
+    cursor: pointer; transition: opacity 0.15s;
+  }
+  .reveal-cta-primary:hover { opacity: 0.85; }
+
+  /* ── Format A: Bullet points with check icons ── */
+  .reveal-format-a {
+    display: flex; flex-direction: column; gap: 10px;
+    width: 100%; max-width: 280px; padding: 0;
+  }
+  .reveal-format-a .reveal-bullet {
+    display: flex; align-items: flex-start; gap: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px; line-height: 18px; color: var(--text-secondary);
+    text-align: left;
+  }
+  .reveal-format-a .reveal-bullet-icon {
+    flex-shrink: 0; width: 22px; height: 22px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--bg-selection-filled); border-radius: 50%;
+    margin-top: 1px;
+  }
+
+  /* ── Format B: Paragraph with bold key phrases ── */
+  .reveal-format-b {
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px; line-height: 20px; color: var(--text-secondary);
+    text-align: center; margin: 0; max-width: 280px;
+  }
+  .reveal-format-b strong {
+    color: var(--text-primary); font-weight: 700;
+  }
+
+  /* ── Format C: Key-value highlight pills ── */
+  .reveal-format-c {
+    display: flex; flex-direction: column; gap: 8px;
+    width: 100%; max-width: 280px;
+  }
+  .reveal-format-c .reveal-pill {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--bg-selection-filled); border-radius: 10px;
+    padding: 12px 16px;
+  }
+  .reveal-format-c .reveal-pill-label {
+    font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 11px;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    color: var(--text-accent-1); white-space: nowrap;
+  }
+  .reveal-format-c .reveal-pill-value {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px; line-height: 20px; color: var(--text-secondary);
+  }
+
+  /* ── Product Name: Filson Pro Bold 20px ── */
+  .card-name-v5 {
+    font-family: 'Filson Pro', 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 22px;
+    color: var(--text-primary);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* ── Price + Rating Row ── */
+  .card-price-rating-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-price-v5 {
+    flex: 1;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 22px;
+    color: var(--text-primary);
+  }
+  .card-rating-v5 {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .stars { display: flex; gap: 2px; }
+  .rating-text {
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--text-primary);
+    white-space: nowrap;
+  }
+
+
+  /* ── Footer ────────────────────────────────────────────── */
+  .footer {
+    background: var(--bg-default);
+    border-top: 1px solid var(--border-default);
+    padding: 40px 24px 0;
+  }
+  .footer-content {
+    max-width: 1640px;
+    margin: 0 auto;
+    display: flex;
+    gap: 48px;
+    margin-bottom: 32px;
+  }
+  .footer-col h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+  }
+  .footer-col a {
+    display: block;
+    color: var(--text-accent-1);
+    font-size: 13px;
+    line-height: 2;
+  }
+  .footer-col a:hover { text-decoration: underline; }
+  .footer-logo {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: var(--teal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--text-inverse);
+    font-family: serif;
+    margin-left: auto;
+  }
+  .app-badge {
+    background: var(--text-primary);
+    color: var(--text-inverse);
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    display: inline-block;
+    margin-bottom: 8px;
+  }
+
+  .footer-bottom {
+    max-width: 1640px;
+    margin: 0 auto;
+    border-top: 1px solid var(--border-default);
+    padding: 16px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-secondary);
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .footer-bottom a { color: var(--text-secondary); margin-right: 16px; }
+  .footer-bottom .recommended { font-weight: 700; color: var(--text-primary); }
+
+  .back-to-top {
+    background: var(--hot-pink);
+    color: var(--text-inverse);
+    text-align: center;
+    padding: 10px 0;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .back-to-top:hover { opacity: 0.9; }
+
+  /* ══════════════════════════════════════════════════════════════
+     EDUCATIONAL CONTENT BLOCKS — 7 treatments across tabs
+     ══════════════════════════════════════════════════════════════ */
+  .edu-block {
+    margin: 16px 0 8px;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  /* ── Treatment 1: Stat Cards (Nutrition) ── */
+  .edu-stats {
+    display: flex; gap: 10px; overflow-x: auto;
+    scrollbar-width: none; padding: 2px 0;
+  }
+  .edu-stats::-webkit-scrollbar { display: none; }
+  .edu-stat-card {
+    flex: 1; min-width: 140px;
+    background: var(--bg-selection-filled);
+    border: 1px solid #d4f3f4;
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .edu-stat-icon {
+    width: 28px; height: 28px; border-radius: 8px;
+    background: var(--teal); color: var(--text-inverse);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+  .edu-stat-value {
+    font-weight: 700; font-size: 18px; line-height: 22px;
+    color: var(--text-primary);
+  }
+  .edu-stat-label {
+    font-size: 11px; font-weight: 500; color: var(--text-secondary);
+    line-height: 16px;
+  }
+
+  /* ── Treatment 2: Vet Quote Callout (Play) ── */
+  .edu-vet-quote {
+    display: flex; align-items: flex-start; gap: 14px;
+    background: #fff; border: 1px solid var(--border-default);
+    border-radius: 14px; padding: 16px 20px;
+    position: relative;
+  }
+  .edu-vet-quote::before {
+    content: '';
+    position: absolute; left: 0; top: 12px; bottom: 12px;
+    width: 3px; background: var(--teal); border-radius: 0 3px 3px 0;
+  }
+  .edu-vet-avatar {
+    width: 40px; height: 40px; border-radius: 50%; object-fit: cover;
+    border: 2px solid var(--teal); flex-shrink: 0;
+  }
+  .edu-vet-quote-body {
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .edu-vet-quote-text {
+    font-size: 13px; line-height: 20px; color: var(--text-secondary);
+    font-style: italic;
+  }
+  .edu-vet-quote-attr {
+    font-size: 11px; font-weight: 600; color: var(--text-accent-1);
+  }
+
+  /* ── Treatment 3: Icon Fact Strip (Health) ── */
+  .edu-fact-strip {
+    display: flex; gap: 0; background: #fff;
+    border: 1px solid var(--border-default);
+    border-radius: 12px; overflow: hidden;
+  }
+  .edu-fact-item {
+    flex: 1; padding: 12px 14px;
+    display: flex; align-items: center; gap: 10px;
+    border-right: 1px solid var(--border-default);
+  }
+  .edu-fact-item:last-child { border-right: none; }
+  .edu-fact-icon {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--bg-selection-filled);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 16px;
+  }
+  .edu-fact-text {
+    font-size: 12px; line-height: 17px; color: var(--text-secondary);
+  }
+  .edu-fact-text strong {
+    color: var(--text-primary); font-weight: 700; display: block;
+    font-size: 12px;
+  }
+
+  /* ── Treatment 4: Compact Tip Banner (Comfort) ── */
+  .edu-tip-banner {
+    display: flex; align-items: center; gap: 12px;
+    background: linear-gradient(135deg, #04474d 0%, #007484 100%);
+    border-radius: 12px; padding: 14px 20px;
+    color: var(--text-inverse);
+  }
+  .edu-tip-banner-icon {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 18px;
+  }
+  .edu-tip-banner-content {
+    display: flex; flex-direction: column; gap: 2px; flex: 1;
+  }
+  .edu-tip-banner-title {
+    font-size: 12px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.5px; opacity: 0.8;
+  }
+  .edu-tip-banner-text {
+    font-size: 13px; line-height: 19px; font-weight: 400;
+  }
+
+  /* ── Treatment 5: Mini Comparison Table (Adventure) ── */
+  .edu-compare {
+    background: #fff; border: 1px solid var(--border-default);
+    border-radius: 12px; overflow: hidden;
+  }
+  .edu-compare-header {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 16px;
+    background: var(--bg-selection-filled);
+    font-size: 12px; font-weight: 700; color: var(--text-accent-1);
+    text-transform: uppercase; letter-spacing: 0.3px;
+  }
+  .edu-compare-row {
+    display: flex; align-items: center;
+    padding: 9px 16px;
+    border-top: 1px solid #f0f0f0;
+    font-size: 12px;
+  }
+  .edu-compare-label {
+    width: 130px; flex-shrink: 0;
+    font-weight: 600; color: var(--text-primary);
+  }
+  .edu-compare-general {
+    flex: 1; color: var(--text-secondary);
+  }
+  .edu-compare-marley {
+    flex: 1; color: var(--text-accent-1); font-weight: 600;
+  }
+  .edu-compare-row:nth-child(odd) { background: #fafcfc; }
+
+  /* ── Treatment 6: Expandable Did-You-Know (Training) ── */
+  .edu-dyk {
+    display: flex; gap: 10px; overflow-x: auto;
+    scrollbar-width: none; padding: 2px 0;
+  }
+  .edu-dyk::-webkit-scrollbar { display: none; }
+  .edu-dyk-card {
+    flex: 1; min-width: 180px;
+    background: #fff; border: 1px solid var(--border-default);
+    border-radius: 12px; padding: 14px 16px;
+    display: flex; flex-direction: column; gap: 6px;
+    transition: border-color 0.2s;
+  }
+  .edu-dyk-card:hover { border-color: var(--teal); }
+  .edu-dyk-emoji { font-size: 20px; }
+  .edu-dyk-title {
+    font-size: 12px; font-weight: 700; color: var(--text-primary);
+    line-height: 16px;
+  }
+  .edu-dyk-text {
+    font-size: 11px; line-height: 17px; color: var(--text-secondary);
+  }
+
+  /* ── Treatment 7: Progress/Gauge Visual (Home) ── */
+  .edu-gauges {
+    display: flex; gap: 10px; overflow-x: auto;
+    scrollbar-width: none; padding: 2px 0;
+  }
+  .edu-gauges::-webkit-scrollbar { display: none; }
+  .edu-gauge-card {
+    flex: 1; min-width: 140px;
+    background: #fff; border: 1px solid var(--border-default);
+    border-radius: 12px; padding: 14px 16px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .edu-gauge-label {
+    font-size: 11px; font-weight: 600; color: var(--text-primary);
+    text-transform: uppercase; letter-spacing: 0.3px;
+  }
+  .edu-gauge-bar {
+    height: 6px; border-radius: 3px;
+    background: #e8e8e8; position: relative; overflow: hidden;
+  }
+  .edu-gauge-fill {
+    position: absolute; top: 0; left: 0; height: 100%;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--teal), #7be3e1);
+    transition: width 0.6s ease;
+  }
+  .edu-gauge-desc {
+    font-size: 11px; line-height: 16px; color: var(--text-secondary);
+  }
+  .edu-gauge-level {
+    font-size: 14px; font-weight: 700; color: var(--text-accent-1);
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ TOP PROMO BAR ═══════════════════════════════════════════════════════ -->
+<div class="promo-bar">
+  <span>Save big with today's sales &amp; deals</span>
+  <span class="sep">|</span>
+  <span>Never run out of their faves with Auto Delivery</span>
+  <span class="sep">|</span>
+  <span>Best prices everyday, guaranteed*</span>
+</div>
+
+<!-- ═══ MAIN NAV ════════════════════════════════════════════════════════════ -->
+<nav class="main-nav">
+  <div class="main-nav-inner">
+    <div class="logo">
+      <img src="https://www.petcircle.com.au/images/logos/site-logo-default.svg" alt="Pet Circle">
+    </div>
+    <div class="nav-links">
+      <a href="#" class="nav-link">Dog</a>
+      <a href="#" class="nav-link">Cat</a>
+      <a href="#" class="nav-link">Other Pets</a>
+      <a href="#" class="nav-link">Vet Advice</a>
+      <a href="#" class="nav-link">Insurance</a>
+      <a href="#" class="nav-link">Pharmacy</a>
+    </div>
+    <div class="search-bar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8c9ca" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <span>Search for products, brands and more...</span>
+    </div>
+    <div class="nav-icons">
+      <div class="nav-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+        <div class="label">Buy Again</div>
+      </div>
+      <div class="nav-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <div class="label">Hi Justin</div>
+      </div>
+      <div class="nav-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="cart-badge">8</span>
+        <div class="label">Cart (8)</div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ DELIVERY BAR ════════════════════════════════════════════════════════ -->
+<div class="delivery-bar">
+  <div class="left">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00b2a9" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    <strong>Next Day Delivery*</strong>
+    <span>to</span>
+    <a href="#">TWEED HEADS</a>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#24292d" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="marleys-picks">
+    <span class="pill">Marley's picks <span class="dog-icon">🐶</span></span>
+  </div>
+</div>
+
+<!-- ═══ MAIN CONTENT ════════════════════════════════════════════════════════ -->
+<div class="main-content">
+
+  <!-- Welcome / Hero Header -->
+  <section class="welcome">
+    <div class="welcome-avatars">
+      <img class="avatar-pet" src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=256&h=256&fit=crop&crop=face" alt="Marley" />
+      <img class="avatar-vet" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=140&h=140&fit=crop&crop=face" alt="Dr. Teagan Lever" />
+    </div>
+    <div class="welcome-text">
+      <h1>Products we think Marley will love</h1>
+      <p>Hand-picked by our Head Veterinarian, <a href="https://www.petcircle.com.au/discover/vet-profile-teagan-lever?srsltid=AfmBOor2mpIpyUd0lCvxzVhLH4wtK20pS1FrQ_rgKS_DcVI8UkR7l6Ap" target="_blank" style="color:var(--text-accent-1);text-decoration:underline;font-weight:700">Dr Teagan Lever</a>, based on decades of experience — tailored to your pet's unique needs.</p>
+    </div>
+  </section>
+
+  <!-- ═══ TABBED PRODUCT SECTIONS ════════════════════════════════════════ -->
+  <div class="tabs-bar" id="tabs-bar">
+    <button class="tab-btn active" data-tab="nutrition">Nutrition</button>
+    <button class="tab-btn" data-tab="play">Play</button>
+    <button class="tab-btn" data-tab="health">Health</button>
+    <button class="tab-btn" data-tab="comfort">Comfort</button>
+    <button class="tab-btn" data-tab="adventure">Adventure</button>
+    <button class="tab-btn" data-tab="training">Training</button>
+    <button class="tab-btn" data-tab="home">Home</button>
+  </div>
+
+  <div class="tab-content-area">
+    <div class="carousel-header">
+      <p class="tab-description" id="tab-description"></p>
+      <div class="carousel-nav">
+        <button class="carousel-btn prev" onclick="var t=document.getElementById('active-carousel');var card=t.querySelector('.product-card');var amount=(card.offsetWidth+12)*3;t.scrollBy({left:-amount,behavior:'smooth'})">‹</button>
+        <button class="carousel-btn next" onclick="var t=document.getElementById('active-carousel');var card=t.querySelector('.product-card');var amount=(card.offsetWidth+12)*3;t.scrollBy({left:amount,behavior:'smooth'})">›</button>
+      </div>
+    </div>
+    <div class="edu-block" id="edu-block"></div>
+    <div class="carousel-wrapper">
+      <div class="carousel-track" id="active-carousel"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══ FOOTER ══════════════════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-col">
+      <h4>Customer Care</h4>
+      <a href="#">Contact Us</a><a href="#">Terms & Conditions</a><a href="#">FAQs</a><a href="#">Delivery</a><a href="#">Returns</a><a href="#">Price Beat</a><a href="#">Complaints Handling</a><a href="#">Product Recall</a><a href="#">Auto Delivery Terms</a>
+    </div>
+    <div class="footer-col">
+      <h4>About Pet Circle</h4>
+      <a href="#">About Us</a><a href="#">Press</a><a href="#">Careers</a><a href="#">Giving Back</a><a href="#">Policies</a><a href="#">Top Brands</a><a href="#">Sustainability</a>
+    </div>
+    <div class="footer-col">
+      <h4>Caring For Your Pet</h4>
+      <a href="#">Insurance</a><a href="#">Pharmacy</a><a href="#">Auto Delivery</a><a href="#">Vet Articles</a>
+    </div>
+    <div class="footer-col">
+      <h4>Download Our App</h4>
+      <div class="app-badge">📱 App Store</div><br>
+      <div class="app-badge">📱 Google Play</div>
+    </div>
+    <div class="footer-logo">pc</div>
+  </div>
+  <div class="footer-bottom">
+    <div class="recommended">Australia's Most Recommended Online Store</div>
+    <div>
+      <a href="#">Terms & Conditions</a>
+      <a href="#">Auto Delivery Terms</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Site Map</a>
+      <span>© Pet Circle. All Rights Reserved</span>
+    </div>
+  </div>
+</footer>
+<div class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to Top ↑</div>
+
+<script>
+// ── Product Data ────────────────────────────────────────────────────────────
+const GCS = "https://storage.googleapis.com/prod-petcircle-assets/images/products/z/";
+const CT = "https://images.cdn.australia-southeast1.gcp.commercetools.com/1e471ab9-fac6-4ff5-a665-db98006e8969/";
+
+// ── Tab Descriptions ────────────────────────────────────────────────────────
+const tabDescriptions = {
+  nutrition: "Toy Cavoodles benefit from high-quality, premium diets suited to their life-stage and size. Choose small breed or oodle specific diets with small kibble size and rich in omegas for coat & skin.",
+  play: "Toy Cavoodles are intelligent and playful dogs that thrive with mental stimulation. Choose toys suited to their small size, including puzzle toys, chew toys, and interactive toys that encourage bonding.",
+  health: "Toy Cavoodles need regular flea, tick, and worming protection suited to their weight range. Support dental health with enzymatic toothpastes and joint supplements to maintain mobility.",
+  comfort: "Toy Cavoodles love cosy, enclosed spaces and benefit from calming beds that reduce anxiety. Choose beds and mats in small sizes with orthopaedic support or cooling options for warmer months.",
+  adventure: "Toy Cavoodles enjoy daily walks and outdoor time. Choose lightweight harnesses, collars, and leads in small or extra-small sizes, plus a warm coat for cooler weather.",
+  training: "Toy Cavoodles are eager learners that respond well to positive reinforcement. Use treat pouches for reward-based training, poop bags for walks, and calming aids for anxious moments.",
+  home: "Toy Cavoodles can experience separation anxiety, so pet cameras and interactive toys help when home alone. Choose small-sized crates, slow feeders, and cooling mats for comfort.",
+};
+
+const allProducts = {
+  "nutrition": [
+    { brand: "ROYAL CANIN", name: "Poodle Adult Wet Dog Food Pouches", rating: 5.0, reviews: 27, price: 37.99, adPrice: 36.09, sizes: ["85g","12 x 85g","48 x 85g"], image: GCS + "royal-canin-poodle-adult-wet-dog-food-pouches.png", gallery: [GCS + "royal-canin-poodle-adult-wet-dog-food-pouches.png", "images/royal-canin-poodle-adult-wet-dog-food-pouches___2.jpg", "images/royal-canin-poodle-adult-wet-dog-food-pouches___3.jpg", "images/royal-canin-poodle-adult-wet-dog-food-pouches___4.jpg", "images/royal-canin-poodle-adult-wet-dog-food-pouches___6.jpg"], tip: "Breed-specific formula designed for Poodle crosses like Toy Cavoodles.", tipFormat: "bullets", tipBullets: ["Tailored kibble shape designed for Poodle-type jaws", "Targeted nutrients to support Marley\u2019s curly coat health", "Highly digestible proteins for sensitive Cavoodle stomachs", "Wet pouch format adds hydration to daily meals"] },
+
+    { brand: "BIG DOG", name: "Combo Frozen Raw Dog Food", rating: 3.8, reviews: 4, price: 23.79, was: 27.99, save: 15, sizes: ["3kg"], image: CT + "Image_Editor - 2025--O0Lazygu.png", tip: "A <strong>biologically appropriate raw diet</strong> made with <strong>fresh Australian meat and vegetables</strong>. This combo pack provides minimally processed, whole-food nutrition that supports <strong>coat shine, energy levels, and overall vitality</strong> for small breeds like Marley.", tipFormat: "bold-paragraph" },
+    { brand: "PAWS FOR LIFE", name: "Weighted Non Slip Dog Bowl White", rating: 4.2, reviews: 5, price: 4.79, promo: "Buy 1 Bowl and Get 40% Off the 2nd", sizes: ["350ml","700ml","1.2L"], badges: [{t:"buy-more",l:"BUY MORE & SAVE"},{t:"exclusive",l:"Pet Circle Exclusive"}], image: GCS + "paws-for-life-weighted-non-slip-dog-bowl-white.png", tip: "Non-slip bowl in a small size, well-suited for toy breed dogs like Cavoodles.", tipFormat: "pills", tipPills: [{ label: "Size", value: "350ml \u2014 perfectly portioned for a Toy Cavoodle" }, { label: "Grip", value: "Weighted base prevents sliding during meals" }, { label: "Best for", value: "Enthusiastic small eaters like Marley" }] },
+    { brand: "PRIME100", name: "SPD Slow Cooked Duck & Sweet Potato All Lifestage Wet Dog...", rating: 4.6, reviews: 10, price: 7.89, adPrice: 7.50, sizes: ["354g","12 x 354g"], image: GCS + "prime100-spd-duck-and-sweet-potato-slow-cooked-wet-dog-food.png", tip: "Limited ingredient diet that may suit Cavoodles with sensitive stomachs. Duck is a novel protein that\u2019s gentle on digestion, while sweet potato provides easily digestible carbohydrates and fibre \u2014 a great choice if Marley has any food sensitivities." },
+    { brand: "BLACK HAWK", name: "Fish & Potato Adult Dry Dog Food", rating: 4.8, reviews: 357, price: 144.99, adPrice: 137.74, sizes: ["3kg","10kg","20kg"], image: GCS + "black-hawk-dry-dog-food-adult-fish-and-potato.png", tip: "Rich in omegas from fish, can be a good option for Cavoodle coat and skin health. The omega-3 and omega-6 fatty acids help maintain Marley\u2019s signature curly coat with a healthy shine, while supporting skin hydration and reducing itchiness." },
+    { brand: "ADVANCE", name: "Adult Small Breed Chicken with Rice Dry Dog Food", rating: 4.7, reviews: 182, price: 89.99, adPrice: 85.49, sizes: ["3kg","8kg"], tip: "Small breed formula with small kibble size, ideal for Toy Cavoodles. The compact kibble is designed for Marley\u2019s smaller jaw, making it easier to chew and digest, while the balanced chicken and rice recipe supports sustained energy throughout the day." },
+    { brand: "IVORY COAT", name: "Adult Small Breed Lamb & Kangaroo Dry Dog Food", rating: 4.6, reviews: 45, price: 79.99, adPrice: 75.99, sizes: ["2.5kg","13kg"], tip: "Australian-made small breed formula with quality proteins for Cavoodles. Features locally sourced lamb and kangaroo as primary proteins, which are naturally lean and highly digestible \u2014 perfect for maintaining Marley\u2019s healthy weight and muscle tone." },
+    { brand: "ZIWI PEAK", name: "Air Dried Lamb Dog Food", rating: 4.9, reviews: 68, price: 56.99, adPrice: 54.14, sizes: ["454g","1kg","2.5kg"], tip: "Premium air-dried food rich in whole-prey nutrition for small breed dogs. Gently air-dried to lock in nutrients without artificial preservatives, this recipe includes organ meats and bone for a complete meal that supports Marley\u2019s energy and coat health." },
+  ],
+  "play": [
+    { brand: "KONG", name: "Airdog Squeaker Felt Balls for Dogs", rating: 4.4, reviews: 213, price: 5.39, sizes: ["1 Pack Large","1 Pack Medium","3 Pack X Small"], image: GCS + "kong-airdog-squeaker-balls.png", tip: "Lightweight felt balls suitable for playful small breeds like Toy Cavoodles. The built-in squeaker keeps Marley engaged during fetch sessions, and the non-abrasive felt covering is gentle on teeth \u2014 ideal for a Cavoodle\u2019s softer bite." },
+    { brand: "PAWS FOR LIFE", name: "Koala Heartbeat Puppy Toy", rating: 3.3, reviews: 4, price: 19.99, sizes: ["One Size"], badges: [{t:"exclusive",l:"Pet Circle Exclusive"}], image: GCS + "paws-for-life-koala-heartbeat-puppy-toy.png", tip: "Comforting heartbeat toy that can be a good option for anxious small dogs. The simulated heartbeat mimics the feeling of a companion, which may help ease separation anxiety \u2014 something Cavoodles like Marley are particularly prone to." },
+    { brand: "KONG", name: "Toy Puppy", rating: 4.8, reviews: 105, price: 9.59, sizes: ["Small","Medium","Large"], image: GCS + "kong-toy-puppy.png", tip: "Small size designed for gentle chewers, a great fit for a Toy Cavoodle. The softer rubber is perfect for Marley\u2019s bite strength, and stuffing it with treats or peanut butter provides long-lasting mental enrichment during quiet time." },
+    { brand: "KONG", name: "Classic Dog Toy Red", rating: 4.7, reviews: 233, price: 22.99, sizes: ["Small","Medium","Large"], image: GCS + "kong-classic-dog-toy-red.png", tip: "Durable chew toy that can keep an active Cavoodle mentally stimulated. Fill it with frozen treats for a longer-lasting challenge that keeps Marley occupied, helps clean teeth, and satisfies natural chewing instincts throughout the day." },
+    { brand: "KONG", name: "Wild Knot Bear", rating: 4.0, reviews: 349, price: 16.99, sizes: ["X Small","Small","Large"], image: GCS + "kong-wild-knot-bear.png", tip: "Soft plush with internal knotted rope, suitable for small breed dogs. The X Small size is perfect for Marley to carry around, and the internal rope skeleton adds durability while being gentle enough for a Cavoodle\u2019s play style." },
+    { brand: "SCREAM", name: "Galaxy Ball Loud Green Blue", rating: 4.6, reviews: 11, price: 3.79, sizes: ["Small","Medium","Large"], image: GCS + "scream-galaxy-ball-loud-green-blue.png", tip: "Small size ball designed for interactive play with toy breed dogs. The bright colours make it easy for Marley to spot during outdoor play, and the textured surface provides a satisfying grip for small mouths during fetch and tug games." },
+    { brand: "OUTWARD HOUND", name: "Hide A Squirrel Puzzle Dog Toy", rating: 4.5, reviews: 87, price: 24.99, sizes: ["Small","Large"], tip: "Interactive puzzle toy that provides mental stimulation for smart Cavoodles. Marley can sniff out and pull squeaky squirrels from the plush tree trunk, engaging natural foraging instincts and keeping an intelligent Cavoodle entertained for extended periods." },
+    { brand: "CHUCK IT", name: "Ultra Ball Dog Toy", rating: 4.8, reviews: 156, price: 8.99, sizes: ["Small","Medium"], tip: "Durable bouncy ball in a small size, perfect for fetch with Toy Cavoodles. The high-bounce natural rubber is built to last through energetic play sessions, and the bright orange colour makes it easy to find at the park." },
+    { brand: "KONG", name: "Puppy Goodie Bone", rating: 4.3, reviews: 42, price: 12.99, sizes: ["Small","Medium"], tip: "Treat-dispensing bone designed for small dogs to encourage healthy chewing. Stuff the ends with kibble or paste to reward Marley during solo play, helping reduce boredom and supporting dental health through natural chewing action." },
+  ],
+  "health": [
+    { brand: "NEXGARD SPECTRA", name: "Chews for Small Dogs 3.6-7.5kg", rating: 4.9, reviews: 414, price: 84.99, adPrice: 67.99, promo: "Up to 20% off first 3 orders, max $50/order*", sizes: ["3 Pack","6 Pack","12 Pack"], badges: [{t:"auto-delivery",l:"Auto Delivery Offer"}], image: GCS + "nexgard-spectra-small-dog.png", tip: "Small dog formula designed for dogs 3.6\u20137.5kg, may suit Marley\u2019s size range. Provides all-in-one monthly protection against fleas, ticks, heartworm, and intestinal worms in a single tasty chew \u2014 simplifying Marley\u2019s parasite prevention routine." },
+    { brand: "ANTINOL", name: "Plus Joint Supplement Capsules For Dogs", rating: 4.9, reviews: 51, price: 86.99, adPrice: 82.64, sizes: ["90 Capsules","180 Capsules","720 Capsules"], image: GCS + "antinol-plus-joint-capsules-for-dogs.png", tip: "Joint supplement that may support long-term mobility in active small breeds. Contains PCSO-524, a potent anti-inflammatory derived from green-lipped mussels, which can help protect Marley\u2019s joints and maintain flexibility as a Cavoodle ages." },
+    { brand: "PAWZ", name: "7 in 1 Pet Grooming Kit with Trimmers and Vacuum", rating: 5.0, reviews: 18, price: 139.99, sizes: ["One Size"], image: GCS + "pawz-7-in-1-pet-grooming-kit-vacuum-hair-dryer.png", tip: "Grooming kit that can help maintain a Cavoodle\u2019s coat between professional grooms. Includes trimmers, clippers, and a built-in vacuum to capture loose hair \u2014 essential for managing Marley\u2019s curly, low-shedding coat that requires regular maintenance." },
+    { brand: "SIMPARICA TRIO", name: "Chews for Extra Small Dogs 2.6-5kg", rating: 5.0, reviews: 92, price: 52.99, adPrice: 42.39, promo: "Up to 20% off first 3 orders, max $50/order*", sizes: ["3 Pack","2 x 3 Pack","4 x 3 Pack"], badges: [{t:"auto-delivery",l:"Auto Delivery Offer"}], image: GCS + "simparica-trio-very-small.png", tip: "Extra small dog formula designed for dogs 2.6\u20135kg, suitable for toy breeds. Provides triple protection against fleas, ticks, heartworm, and gastrointestinal worms in one monthly chew, sized specifically for Marley\u2019s petite frame." },
+    { brand: "ARM AND HAMMER", name: "Fresh Breath Enzymatic Toothpaste For Dogs Vanilla...", rating: 4.7, reviews: 6, price: 9.19, was: 11.49, save: 20, sizes: ["7g"], badges: [{t:"sale",l:"Sale"}], image: GCS + "arm-and-hammer-fresh-breath-enzymatic-toothpaste-for-dogs-vanilla-ginger.png", tip: "Enzymatic toothpaste that can support dental care for small breed dogs. Small breeds like Cavoodles are prone to dental issues, and this vanilla-ginger formula uses natural enzymes to break down plaque and tartar without brushing required." },
+    { brand: "PETOSAN", name: "Double-Headed Toothbrush For Small Dogs", rating: 4.0, reviews: 5, price: 7.99, was: 9.99, save: 20, sizes: ["Each"], badges: [{t:"sale",l:"Sale"}], tip: "Small dog toothbrush designed to fit smaller mouths like a Toy Cavoodle\u2019s. The double-headed design cleans both sides of the teeth simultaneously, making brushing sessions quicker and less stressful for Marley and easier for you." },
+    { brand: "PAW BY BLACKMORES", name: "Osteocare Joint Health Chews For Dogs", rating: 4.8, reviews: 34, price: 32.99, adPrice: 31.34, sizes: ["300g","500g"], tip: "Joint health chews that may support mobility in active small breed dogs. Formulated with glucosamine and chondroitin to help maintain healthy cartilage, these tasty chews are an easy way to support Marley\u2019s joint health from an early age." },
+    { brand: "TROPICLEAN", name: "Fresh Breath Water Additive for Dogs", rating: 4.5, reviews: 22, price: 16.99, sizes: ["473ml","946ml"], tip: "Water additive for dental care, an easy option for Cavoodle oral hygiene. Simply add to Marley\u2019s water bowl daily to help fight plaque and tartar buildup \u2014 a fuss-free way to support dental health without the struggle of brushing." },
+    { brand: "BRAVECTO", name: "Chew for Very Small Dogs 4.5-10kg", rating: 4.9, reviews: 203, price: 59.99, adPrice: 47.99, sizes: ["1 Chew","2 Chews"], badges: [{t:"auto-delivery",l:"Auto Delivery Offer"}], tip: "Long-lasting flea and tick chew designed for small dogs in Marley\u2019s weight range. One chew provides up to 3 months of protection, reducing the frequency of dosing and making it easier to stay on top of Marley\u2019s parasite prevention schedule." },
+  ],
+  "comfort": [
+    { brand: "KAZOO", name: "Outdoor Lounge Dog Bed Topper Ash", rating: 3.0, reviews: 1, price: 47.99, sizes: ["Small","Medium","Large"], image: GCS + "kazoo-outdoor-lounge-dog-bed-topper-slate.png", tip: "Comfortable bed topper available in small, suitable for toy breed dogs. The cushioned surface provides a soft resting spot that can be placed on top of existing beds or crates, giving Marley an extra layer of plush comfort." },
+    { brand: "PAWS FOR LIFE", name: "Fleece Bolster Crate Pet Mat in Grey", rating: 4.6, reviews: 96, price: 14.39, sizes: ["Small","X Large"], badges: [{t:"exclusive",l:"Pet Circle Exclusive"}], image: GCS + "paws-for-life-bolster-mat-grey.png", tip: "Cosy bolster mat in a small size, can be a good fit for a Cavoodle crate. The raised bolster edges create a sense of security that Cavoodles love, while the fleece surface keeps Marley warm and comfortable during naps." },
+    { brand: "CHILL KUZZI", name: "Bolster Crate Dog Mattress With Infrared Technology Blue", price: 34.99, sizes: ["X Small","X Large","XX Large"], image: GCS + "chill-kuzzi-bolster-crate-dog-mattress-with-infrared-technology-grey.png", tip: "Infrared technology mattress that may support comfort for small dogs. The far-infrared fibres help promote circulation and muscle recovery, which can be beneficial for an active Toy Cavoodle like Marley after a big day of play and walks." },
+    { brand: "KAZOO", name: "Daydream Outdoor Trampoline Black & White Dog Bed", rating: 4.7, reviews: 69, price: 81.99, sizes: ["Medium","Large"], image: GCS + "kazoo-daydream-dog-bed-classic-black-stripe.png", tip: "Elevated trampoline bed designed to keep small dogs cool and comfortable. The raised mesh surface allows air to circulate underneath, helping regulate Marley\u2019s temperature on warm days while keeping the bed free of moisture and dirt." },
+    { brand: "CHARLIES", name: "Adventure Foldable Travel Trampoline Dog Bed in Black", rating: 5.0, reviews: 4, price: 58.39, was: 72.99, save: 20, sizes: ["Large","X Large"], badges: [{t:"sale",l:"Sale"}], image: GCS + "charlies-adventure-foldable-travel-trampoline-dog-bed-grey.png", tip: "Foldable travel bed, a good option for Cavoodles who love adventures. Packs down flat for easy transport in the car or on holidays, giving Marley a familiar and comfortable sleeping spot no matter where your travels take you." },
+    { brand: "KAZOO", name: "Wombat Orthopaedic Dog Bed in Dusk", rating: 3.0, reviews: 2, price: 103.49, was: 114.99, sizes: ["Medium"], badges: [{t:"clearance",l:"Clearance"}], image: GCS + "kazoo-dog-bed-wombat-grey.png", tip: "Orthopaedic support that may benefit small breeds as they age. The memory foam base moulds to Marley\u2019s body shape to relieve pressure points, which can be especially helpful for maintaining joint health and comfort over the long term." },
+    { brand: "SNOOZA", name: "Calming Cuddler Dog Bed Mink", rating: 4.7, reviews: 58, price: 89.99, sizes: ["Small","Medium"], tip: "Calming donut bed that may help anxious Cavoodles feel safe and snug. The deep, circular design with raised edges mimics the feeling of being cuddled, which can soothe Marley\u2019s separation anxiety and encourage longer, more restful sleep." },
+    { brand: "FUZZYARD", name: "Reversible Pet Cooling Bed Blue", rating: 4.2, reviews: 15, price: 49.99, sizes: ["Small","Medium","Large"], tip: "Reversible bed with a cooling side, suitable for Cavoodles in warmer months. Flip to the cooling gel side during summer to help Marley stay comfortable, then switch to the plush side in winter for cosy warmth \u2014 great year-round value." },
+    { brand: "ROGZ", name: "Flat Pod Dog Bed Petrol", rating: 4.4, reviews: 31, price: 64.99, sizes: ["Small","Medium"], tip: "Machine-washable flat bed in a small size, practical for Cavoodle owners. The removable cover makes it easy to keep Marley\u2019s bed clean and fresh, while the non-slip base ensures the bed stays in place on hard floors." },
+  ],
+  "adventure": [
+    { brand: "FUZZYARD", name: "Life Atelier Vegan Leather Dog Collar in French Blue", rating: 4.0, reviews: 1, price: 25.99, sizes: ["Small","Medium","Large"], image: GCS + "fuzzyard-life-atelier-french-blue-dog-collar.png", tip: "Stylish collar available in small, designed for small breed dogs like Cavoodles. The soft vegan leather is gentle on Marley\u2019s neck and fur, while the modern French Blue colour adds a fashionable touch to everyday walks around the neighbourhood." },
+    { brand: "PAWS FOR LIFE", name: "Hands Free Bungee Belt Dog Lead in Black", rating: 4.9, reviews: 20, price: 7.99, sizes: ["One Size"], image: GCS + "paws-for-life-hands-free-leash.png", tip: "Bungee lead that can suit active Cavoodle owners who walk or jog. The shock-absorbing bungee section reduces sudden jolts when Marley pulls, protecting both your back and the dog\u2019s neck while keeping your hands free for phone or coffee." },
+    { brand: "FUZZYARD", name: "Life Atelier Vegan Leather Dog Collar in Sandstone", price: 30.99, sizes: ["Small","Medium","Large"], image: GCS + "fuzzyard-life-atelier-french-blue-dog-collar.png", tip: "Vegan leather collar in a small size, a good option for Toy Cavoodles. The neutral Sandstone tone pairs well with any coat colour, and the durable vegan leather is easy to wipe clean after muddy walks \u2014 practical and stylish for Marley." },
+    { brand: "HALTI TRAINING", name: "No Pull Dog Harness Black", rating: 4.1, reviews: 14, price: 42.99, promo: "Buy 2 or More Collars, Leads or Harnesses and Save 30%", sizes: ["Small","Medium","Large"], image: GCS + "halti-training-no-pull-dog-harness-black.png", tip: "Small size no-pull harness designed for dogs that may pull on walks. The front-clip design gently redirects Marley when pulling, making walks more enjoyable without discomfort \u2014 especially useful for Cavoodles who get excited around other dogs." },
+    { brand: "HUSKIMO", name: "Coat Peak Fjord Blue", rating: 4.9, reviews: 7, price: 38.87, promo: "Buy 2 or More Collars, Leads or Harnesses and Save 30%", sizes: ["33cm","40cm","22cm"], image: GCS + "huskimo-coat-peak-fjord-blue.png", tip: "Warm coat in a small size, suitable for Cavoodles in cooler weather. Despite their fluffy appearance, Toy Cavoodles can feel the cold due to their small body mass \u2014 this insulated coat keeps Marley warm on chilly morning walks." },
+    { brand: "HALTI TRAINING", name: "Dog Training Head Collar in Black", rating: 4.2, reviews: 14, price: 25.99, promo: "Buy 2 or More Collars, Leads or Harnesses and Save 30%", sizes: ["Size 3","Size 0","Size 1"], image: GCS + "halti-training-dog-headcollar-black.png", tip: "Training aid designed for gentle lead control with small breed dogs. The Size 0 fits most Toy Cavoodles and provides calm, gentle steering on walks without causing discomfort \u2014 helpful for teaching Marley polite leash manners." },
+    { brand: "RUFFWEAR", name: "Front Range Dog Harness Twilight Grey", rating: 4.9, reviews: 74, price: 69.99, sizes: ["XX Small","X Small","Small"], tip: "Padded everyday harness available in XX Small, great fit for Toy Cavoodles. The foam-padded chest and belly panel distributes pressure evenly, and four adjustment points ensure a snug, comfortable fit for Marley\u2019s specific body shape." },
+    { brand: "EZYDOG", name: "Neoprene Dog Collar in Black", rating: 4.6, reviews: 29, price: 21.99, sizes: ["Small","Medium","Large"], tip: "Soft neoprene collar in small, comfortable for a Cavoodle\u2019s sensitive neck. The waterproof neoprene padding is perfect for Marley\u2019s beach or park adventures \u2014 it dries quickly, resists odour, and won\u2019t irritate the skin under a curly coat." },
+    { brand: "ZEE.DOG", name: "Adjustable Air Mesh Dog Harness Volt", rating: 4.3, reviews: 11, price: 44.99, sizes: ["X Small","Small","Medium"], tip: "Lightweight breathable harness in X Small, suitable for toy breeds. The air mesh fabric keeps Marley cool during walks in warmer weather, and the adjustable straps ensure a secure fit that won\u2019t shift or chafe during active play." },
+  ],
+  "training": [
+    { brand: "PAWS FOR LIFE", name: "Poop Bags", rating: 5.0, reviews: 1, price: 6.99, sizes: ["60 Pack","120 Pack","4 x 60 Pack"], badges: [{t:"exclusive",l:"Pet Circle Exclusive"}], image: GCS + "paws-for-life-poop-bags.png", tip: "Essential for responsible dog ownership, a must-have for daily walks. These durable, leak-proof bags make clean-up quick and hassle-free, and the multi-pack options mean you can always keep a roll in your pocket, car, or Marley\u2019s lead bag." },
+    { brand: "PAWS FOR LIFE", name: "Pee Pads for Pets", price: 59.99, sizes: ["15 Pack","50 Pack","100 Pack","150 Pack"], badges: [{t:"exclusive",l:"Pet Circle Exclusive"}], image: GCS + "paws-for-life-pee-pads.png", tip: "Handy for indoor toilet training or small dogs in apartments. The super-absorbent core locks in moisture and odour, which is helpful for Marley during rainy days or if a Toy Cavoodle needs an indoor option when home alone." },
+    { brand: "BECO", name: "Super Strong Unscented Poop Bag Rolls", rating: 3.4, reviews: 8, price: 11.49, sizes: ["15 pack","60 pack","120 pack"], image: GCS + "beco-unscented-poop-bags.png", tip: "Eco-friendly poop bags, a good option for environmentally-conscious pet owners. Made from recycled materials and extra-thick for reliability, these unscented bags are a sustainable everyday choice for Marley\u2019s walks without compromising on durability." },
+    { brand: "THUNDERSHIRT", name: "Dog Anxiety Vest Heather Grey", price: 62.99, sizes: ["x small","small","medium"], image: GCS + "thundershirt-dog-anxiety-vest-heather-grey.png", tip: "Calming vest that may help ease anxiety in sensitive breeds like Cavoodles. The gentle, constant pressure works like a hug for Marley, which can reduce stress during thunderstorms, fireworks, car rides, or separation from family members." },
+    { brand: "BASKERVILLE", name: "Classic Basket Muzzle Dog Beige", price: 19.99, promo: "Buy 2 or More Collars, Leads or Harnesses and Save 30%", sizes: ["size 1","size 2","size 3"], badges: [{t:"buy-more",l:"BUY MORE & SAVE"}], image: CT + "baskerville-ultra-do-5ekotPtV.png", tip: "Safety muzzle available in small sizes for vet visits or training. The basket design allows Marley to pant, drink, and accept treats while wearing it, making stressful situations like vet check-ups or grooming sessions more manageable." },
+    { brand: "FUZZYARD", name: "Certified Compostable Dog Poop Bag Rolls", rating: 1.9, reviews: 8, price: 14.99, sizes: ["60 bags","120 bags"], image: GCS + "fuzzyard-poop-bags-compostable.png", tip: "Compostable bags that are a sustainable choice for all dog owners. Certified home-compostable and made from plant-based materials, these bags break down naturally \u2014 a small but meaningful way to reduce your environmental footprint on Marley\u2019s daily walks." },
+    { brand: "ADAPTIL", name: "Calm Home Diffuser Starter Kit for Dogs", rating: 4.4, reviews: 38, price: 54.99, sizes: ["48ml"], tip: "Pheromone diffuser that may help ease anxiety in sensitive breeds like Cavoodles. Releases a synthetic copy of the calming pheromone mother dogs produce, creating a reassuring environment that can help Marley feel safe and settled at home." },
+    { brand: "PET ONE", name: "Silicone Training Treat Pouch", rating: 4.1, reviews: 9, price: 14.99, sizes: ["One Size"], tip: "Handy treat pouch for training sessions with your Cavoodle on walks. The easy-open silicone design gives quick one-handed access to treats, so you can reward Marley instantly during recall training, heel practice, or socialisation outings." },
+    { brand: "DOOG", name: "Good Dog Training Treat Pouch", rating: 4.5, reviews: 24, price: 34.99, sizes: ["One Size"], tip: "Premium treat pouch with pockets, great for reward-based Cavoodle training. Multiple compartments keep treats, phone, keys, and poop bags organised, while the clip-on design attaches securely to your belt or waistband during Marley\u2019s walks." },
+  ],
+  "home": [
+    { brand: "PAWS FOR LIFE", name: "Foldable Metal Wire Dog Crate with Tray", rating: 4.8, reviews: 130, price: 39.99, sizes: ["Small","Medium","X Large"], badges: [{t:"exclusive",l:"Pet Circle Exclusive"}], image: GCS + "paws-for-life-wire-crate.png", tip: "Foldable crate in a small size, designed for toy and small breed dogs. The removable tray makes cleaning easy, and the foldable design means it packs flat when not in use \u2014 perfect for crate training Marley or providing a safe den space." },
+    { brand: "PETCUBE", name: "Cam 360 Pet Monitoring Camera", price: 134.99, sizes: ["each"], image: GCS + "petcube-cam-360-pet-monitoring-camera.png", tip: "Pet camera that can help monitor a Cavoodle when home alone. The 360-degree view and two-way audio let you check on Marley throughout the day, which is especially reassuring for breeds prone to separation anxiety like Toy Cavoodles." },
+    { brand: "IFETCH", name: "Frenzy", rating: 2.0, reviews: 4, price: 99.99, sizes: ["each"], image: GCS + "ifetch-frenzy.png", tip: "Interactive toy that can keep a playful Cavoodle entertained indoors. The unpredictable rolling pattern stimulates Marley\u2019s natural chase instinct, providing both mental and physical exercise on days when outdoor walks aren\u2019t possible." },
+    { brand: "IFETCH", name: "Too Ball Launcher", rating: 2.4, reviews: 3, price: 379.99, sizes: ["each"], image: GCS + "ifetch-too-ball-launcher.png", tip: "Automatic ball launcher suitable for indoor play with small dogs. Marley can learn to drop the ball back in for endless fetch sessions, providing independent exercise and entertainment even when you\u2019re busy around the house." },
+    { brand: "CHEERBLE", name: "E1 Replacement Filter", price: 24.49, sizes: ["4 pack"], image: GCS + "cheerble-e1-replacement-filter.png", tip: "Replacement filter for clean drinking water for your pet. Fresh, filtered water encourages Marley to drink more throughout the day, supporting kidney health and overall hydration \u2014 especially important for small breeds who may not drink enough." },
+    { brand: "ALL FOR PAWS", name: "Chill Out Always Cool Dog Mat", price: 59.99, sizes: ["Medium","large"], image: GCS + "afp-chill-out-always-cool-dog-mat.png", tip: "Cooling mat that may help a Cavoodle stay comfortable in warmer weather. The pressure-activated gel absorbs body heat without needing refrigeration or electricity, giving Marley a cool resting spot during hot Australian summers." },
+    { brand: "FURBO", name: "360 Dog Camera", rating: 4.3, reviews: 52, price: 299.99, sizes: ["each"], tip: "360-degree pet camera with treat tossing, ideal for monitoring your Cavoodle. Toss treats to Marley remotely through the app, receive barking alerts, and check in with full-room visibility \u2014 perfect for managing separation anxiety from anywhere." },
+    { brand: "PAWS FOR LIFE", name: "Slow Feeder Dog Bowl Blue", rating: 4.5, reviews: 33, price: 9.99, sizes: ["Small","Large"], badges: [{t:"exclusive",l:"Pet Circle Exclusive"}], tip: "Slow feeder bowl that can help prevent fast eating in small breed dogs. The maze-like ridges encourage Marley to eat more slowly, which aids digestion, reduces bloating, and turns mealtime into an engaging mental challenge." },
+    { brand: "DIGGS", name: "Revol Collapsible Dog Crate", rating: 4.8, reviews: 19, price: 449.99, sizes: ["Small","Medium"], tip: "Premium collapsible crate in a small size, designed for easy travel with toy breeds. The innovative diamond mesh provides better visibility for Marley, while the ceiling hatch allows easy access from above \u2014 ideal for car trips and holidays." },
+  ],
+};
+
+// ── Star SVG ────────────────────────────────────────────────────────────────
+function starSVG(fill) {
+  return `<svg width="14" height="14" viewBox="0 0 24 24"><polygon fill="${fill}" stroke="${fill}" stroke-width="1" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+}
+
+function renderStars(rating) {
+  let html = '<div class="stars">';
+  const full = Math.floor(rating);
+  const half = (rating - full) >= 0.3;
+  for (let i = 0; i < full; i++) html += starSVG('#007484');
+  if (half) html += `<svg width="14" height="14" viewBox="0 0 24 24"><defs><linearGradient id="hg"><stop offset="50%" stop-color="#007484"/><stop offset="50%" stop-color="#c8c9ca"/></linearGradient></defs><polygon fill="url(#hg)" stroke="#007484" stroke-width="1" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+  const empty = 5 - full - (half ? 1 : 0);
+  for (let i = 0; i < empty; i++) html += starSVG('#c8c9ca');
+  html += '</div>';
+  return html;
+}
+
+// ── Placeholder gallery generator for products without explicit galleries ────
+function generatePlaceholderGallery(p) {
+  // Products without a gallery get blank placeholder slides
+  const placeholderSvg = (label) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect width="400" height="400" fill="#fafafa"/><rect x="60" y="100" width="280" height="200" rx="12" fill="#e2e3e4"/><text x="200" y="210" text-anchor="middle" font-family="Poppins,sans-serif" font-size="14" fill="#919496">${label}</text></svg>`)}`;
+  const main = p.image || placeholderSvg('Product Image');
+  return [
+    main,
+    placeholderSvg('Side View'),
+    placeholderSvg('Back View'),
+    placeholderSvg('Ingredients'),
+    placeholderSvg('Nutrition Info'),
+    placeholderSvg('Sizing Guide'),
+  ];
+}
+
+// ── Card carousel state (track per-card by unique ID) ────────────────────────
+let cardIdCounter = 0;
+
+// ── Carousel navigation (called from onclick) ───────────────────────────────
+function carouselNav(cardId, direction) {
+  const card = document.querySelector(`[data-card-id="${cardId}"]`);
+  if (!card) return;
+  const slides = card.querySelectorAll('.carousel-slide');
+  const dots = card.querySelectorAll('.card-image-dot');
+  const totalSlides = slides.length;
+  let current = parseInt(card.dataset.currentSlide || '0');
+  current = current + direction;
+  if (current < 0) current = totalSlides - 1;
+  if (current >= totalSlides) current = 0;
+  card.dataset.currentSlide = current;
+  slides.forEach((s, i) => { s.style.display = i === current ? 'flex' : 'none'; });
+  dots.forEach((d, i) => {
+    d.style.height = i === current ? '4px' : '2px';
+    d.style.background = i === current ? '#43757a' : '#e2e3e4';
+  });
+}
+
+// ── Render Card V5 (New design: More Info CTA, Why badge below image) ────────
+function renderCard(p) {
+  // Badges (top-left of image area)
+  let badgesHtml = '';
+  if (p.badges) {
+    badgesHtml = '<div class="card-badges">' + p.badges.map(b => `<span class="badge ${b.t}">${b.l}</span>`).join('') + '</div>';
+  }
+
+  // Rating (right side of price row)
+  let ratingHtml = '';
+  if (p.rating) {
+    ratingHtml = `<div class="card-rating-v5">${renderStars(p.rating)}<span class="rating-text">${p.rating} (${p.reviews})</span></div>`;
+  }
+
+  // Price — "From $X.XX" format
+  const priceDisplay = `From $${p.price.toFixed(2)}`;
+
+  // Build PDP link with product data
+  const pdpData = encodeURIComponent(JSON.stringify(p));
+  const pdpUrl = `ProductDetailPage.html?data=${pdpData}`;
+
+  // Gallery slides
+  const gallery = p.gallery || generatePlaceholderGallery(p);
+  const cardId = cardIdCounter++;
+
+  // Why this product? reveal overlay — format varies by product
+  let revealBody = '';
+  if (p.tipFormat === 'bullets' && p.tipBullets) {
+    const checkSvg = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#007484" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+    revealBody = `<div class="reveal-format-a">
+      ${p.tipBullets.map(b => `<div class="reveal-bullet"><span class="reveal-bullet-icon">${checkSvg}</span><span>${b}</span></div>`).join('')}
+    </div>`;
+  } else if (p.tipFormat === 'bold-paragraph') {
+    revealBody = `<div class="reveal-format-b">${p.tip}</div>`;
+  } else if (p.tipFormat === 'pills' && p.tipPills) {
+    revealBody = `<div class="reveal-format-c">
+      ${p.tipPills.map(pill => `<div class="reveal-pill"><span class="reveal-pill-label">${pill.label}</span><span class="reveal-pill-value">${pill.value}</span></div>`).join('')}
+    </div>`;
+  } else if (p.tip) {
+    revealBody = `<p class="reveal-text">${p.tip}</p>`;
+  }
+
+  const revealHtml = p.tip ? `
+    <div class="card-reveal-overlay" data-reveal="${cardId}">
+      <button class="reveal-close" data-close="${cardId}" aria-label="Close" onclick="event.preventDefault();event.stopPropagation();this.closest('.card-reveal-overlay').classList.remove('visible');">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      ${revealBody}
+      <div class="reveal-ctas">
+        <a href="${pdpUrl}" class="reveal-cta-secondary">Learn more</a>
+        <button class="reveal-cta-primary" onclick="event.preventDefault();event.stopPropagation();">Add to cart</button>
+      </div>
+    </div>` : '';
+
+  // Build slide HTML
+  const slidesHtml = gallery.map((src, i) => `
+    <div class="carousel-slide" style="display:${i === 0 ? 'flex' : 'none'};align-items:center;justify-content:center;width:100%;height:100%;position:absolute;top:0;left:0;">
+      <img src="${src}" alt="${p.name} - image ${i + 1}" style="max-width:90%;max-height:90%;object-fit:contain;mix-blend-mode:multiply;">
+    </div>
+  `).join('');
+
+  // Build dots HTML
+  const dotsHtml = `<div class="card-image-dots" style="width:107px;">
+    ${gallery.map((_, i) => `<div class="card-image-dot" style="height:${i === 0 ? '4px' : '2px'};background:${i === 0 ? '#43757a' : '#e2e3e4'};"></div>`).join('')}
+  </div>`;
+
+  // Left/right arrow buttons
+  const leftArrowSvg = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const rightArrowSvg = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+  return `
+    <div class="product-card" data-card-id="${cardId}" data-current-slide="0">
+      <a href="${pdpUrl}" class="card-body-link">
+        <!-- Image Area with Carousel -->
+        <div class="card-image-area" style="position:relative;">
+          ${badgesHtml}
+          ${slidesHtml}
+
+          <!-- Left Arrow -->
+          <button class="card-carousel-arrow card-carousel-arrow-left" onclick="event.preventDefault();event.stopPropagation();carouselNav(${cardId},-1)">
+            ${leftArrowSvg}
+          </button>
+
+          <!-- Right Arrow -->
+          <button class="card-carousel-arrow card-carousel-arrow-right" onclick="event.preventDefault();event.stopPropagation();carouselNav(${cardId},1)">
+            ${rightArrowSvg}
+          </button>
+
+          <!-- Pagination Dots -->
+          ${dotsHtml}
+        </div>
+
+        <!-- Content Area -->
+        <div class="card-content">
+          <!-- Details -->
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="card-name-v5">${p.name}</div>
+            <!-- Price + Rating Row -->
+            <div class="card-price-rating-row">
+              <div class="card-price-v5">${priceDisplay}</div>
+              ${ratingHtml}
+            </div>
+          </div>
+
+          <!-- Vet-informed CTA -->
+          ${p.tip ? p.vetCtaHtml || '' : ''}
+        </div>
+      </a>
+      ${revealHtml}
+    </div>
+  `;
+}
+
+// ── Tab Switching ───────────────────────────────────────────────────────────
+const tabBtns = document.querySelectorAll('.tab-btn');
+const carousel = document.getElementById('active-carousel');
+const descEl = document.getElementById('tab-description');
+
+// ── Vet icon/avatar constants (top-level so CTA generators can access) ──
+const vetAvatar = 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=80&h=80&fit=crop&crop=face';
+const stethoscopeIcon = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>`;
+const shieldCheckIcon = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>`;
+const pawIcon = `<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><ellipse cx="8" cy="7" rx="2.5" ry="3"/><ellipse cx="16" cy="7" rx="2.5" ry="3"/><ellipse cx="4.5" cy="13" rx="2" ry="2.5"/><ellipse cx="19.5" cy="13" rx="2" ry="2.5"/><path d="M12 21c-2.5 0-5-2.5-5-5s2.5-4 5-4 5 1.5 5 4-2.5 5-5 5z"/></svg>`;
+
+// ── Vet CTA execution generators (5 different styles for first row) ─────
+const openOverlay = "event.preventDefault();event.stopPropagation();var overlay=this.closest('.product-card').querySelector('.card-reveal-overlay');if(overlay)overlay.classList.add('visible');";
+
+function vetCtaA() {
+  return `<div class="vet-cta vet-cta-a" onclick="${openOverlay}">
+    <img class="vet-avatar" src="${vetAvatar}" alt="Dr Teagan Lever" />
+    Vet recommended
+  </div>`;
+}
+function vetCtaB() {
+  return `<div class="vet-cta vet-cta-b" onclick="${openOverlay}">
+    ${stethoscopeIcon} Why our vet chose this
+  </div>`;
+}
+function vetCtaC() {
+  return `<div class="vet-cta vet-cta-c" onclick="${openOverlay}">
+    ${shieldCheckIcon} Vet-approved for Marley
+  </div>`;
+}
+function vetCtaD() {
+  return `<div class="vet-cta vet-cta-d" onclick="${openOverlay}">
+    <img class="vet-avatar" src="${vetAvatar}" alt="Dr Teagan Lever" />
+    <span><strong>Dr Teagan</strong> explains why this suits Marley</span>
+  </div>`;
+}
+function vetCtaE() {
+  return `<div class="vet-cta-e-wrap">
+    <span class="vet-pick-pill">${pawIcon} Vet pick</span>
+    <div class="vet-cta vet-cta-e" onclick="${openOverlay}">See why our vet recommends this</div>
+  </div>`;
+}
+
+const vetCtaGenerators = [vetCtaA, vetCtaB, vetCtaC, vetCtaD, vetCtaE];
+
+function assignVetCtas(products) {
+  products.forEach((p, i) => {
+    if (p.tip) {
+      if (i < 5) {
+        p.vetCtaHtml = vetCtaGenerators[i]();
+      } else {
+        // Default: execution A (avatar + "Vet recommended")
+        p.vetCtaHtml = vetCtaA();
+      }
+    }
+  });
+}
+
+// ── Educational Content Per Tab ─────────────────────────────────────────────
+const eduEl = document.getElementById('edu-block');
+
+const eduContent = {
+  // Treatment 1: Stat Cards
+  nutrition: () => `
+    <div class="edu-stats">
+      <div class="edu-stat-card">
+        <div class="edu-stat-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div>
+        <div class="edu-stat-value">200–350</div>
+        <div class="edu-stat-label">Daily calories recommended for a Toy Cavoodle</div>
+      </div>
+      <div class="edu-stat-card">
+        <div class="edu-stat-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12l2 2 4-4"/></svg></div>
+        <div class="edu-stat-value">Small</div>
+        <div class="edu-stat-label">Kibble size — suits their smaller jaw and teeth</div>
+      </div>
+      <div class="edu-stat-card">
+        <div class="edu-stat-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+        <div class="edu-stat-value">Omega 3 & 6</div>
+        <div class="edu-stat-label">Essential fatty acids for their curly coat and skin</div>
+      </div>
+      <div class="edu-stat-card">
+        <div class="edu-stat-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="edu-stat-value">Sensitive</div>
+        <div class="edu-stat-label">Prone to food sensitivities — novel proteins may help</div>
+      </div>
+      <div class="edu-stat-card">
+        <div class="edu-stat-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></div>
+        <div class="edu-stat-value">2× daily</div>
+        <div class="edu-stat-label">Feeding frequency to maintain stable energy levels</div>
+      </div>
+    </div>`,
+
+  // Treatment 2: Vet Quote Callout
+  play: () => `
+    <div class="edu-vet-quote">
+      <img class="edu-vet-avatar" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=140&h=140&fit=crop&crop=face" alt="Dr Teagan Lever" />
+      <div class="edu-vet-quote-body">
+        <div class="edu-vet-quote-text">"Toy Cavoodles are among the most intelligent small breeds. They need 20–30 minutes of active play daily, but just as importantly, mental stimulation through puzzle toys and scent games. Without it, they'll find their own entertainment — and your shoes may not survive."</div>
+        <div class="edu-vet-quote-attr">Dr Teagan Lever · Head Veterinarian, Pet Circle</div>
+      </div>
+    </div>`,
+
+  // Treatment 3: Icon Fact Strip
+  health: () => `
+    <div class="edu-fact-strip">
+      <div class="edu-fact-item">
+        <div class="edu-fact-icon">🦷</div>
+        <div class="edu-fact-text"><strong>Dental disease</strong>Small breeds are 2× more prone — start dental care early</div>
+      </div>
+      <div class="edu-fact-item">
+        <div class="edu-fact-icon">🦴</div>
+        <div class="edu-fact-text"><strong>Luxating patella</strong>Common in Toy breeds — joint supplements can help</div>
+      </div>
+      <div class="edu-fact-item">
+        <div class="edu-fact-icon">👁️</div>
+        <div class="edu-fact-text"><strong>Eye conditions</strong>Cavoodles may inherit PRA — regular vet checks advised</div>
+      </div>
+      <div class="edu-fact-item">
+        <div class="edu-fact-icon">🐛</div>
+        <div class="edu-fact-text"><strong>3.6–7.5 kg range</strong>Typical adult weight — size matters for parasite dosing</div>
+      </div>
+    </div>`,
+
+  // Treatment 4: Compact Tip Banner
+  comfort: () => `
+    <div class="edu-tip-banner">
+      <div class="edu-tip-banner-icon">💤</div>
+      <div class="edu-tip-banner-content">
+        <div class="edu-tip-banner-title">Breed insight</div>
+        <div class="edu-tip-banner-text">Toy Cavoodles sleep 12–14 hours a day and are prone to separation anxiety. Enclosed, bolstered beds that create a "nest" feeling can significantly reduce stress. Look for orthopaedic options — even young Cavoodles benefit from joint support due to their predisposition to patellar issues.</div>
+      </div>
+    </div>`,
+
+  // Treatment 5: Mini Comparison Table
+  adventure: () => `
+    <div class="edu-compare">
+      <div class="edu-compare-header">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#007484" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
+        Toy Cavoodle outdoor needs vs. average dog
+      </div>
+      <div class="edu-compare-row">
+        <div class="edu-compare-label">Daily walk</div>
+        <div class="edu-compare-general">30–60 min (avg dog)</div>
+        <div class="edu-compare-marley">20–30 min ✓</div>
+      </div>
+      <div class="edu-compare-row">
+        <div class="edu-compare-label">Harness type</div>
+        <div class="edu-compare-general">Standard</div>
+        <div class="edu-compare-marley">Step-in, XS–S ✓</div>
+      </div>
+      <div class="edu-compare-row">
+        <div class="edu-compare-label">Cold tolerance</div>
+        <div class="edu-compare-general">Moderate</div>
+        <div class="edu-compare-marley">Low — coat needed below 15°C ✓</div>
+      </div>
+      <div class="edu-compare-row">
+        <div class="edu-compare-label">Recall readiness</div>
+        <div class="edu-compare-general">Varies</div>
+        <div class="edu-compare-marley">Good — responds well to treats ✓</div>
+      </div>
+      <div class="edu-compare-row">
+        <div class="edu-compare-label">Sun sensitivity</div>
+        <div class="edu-compare-general">Low</div>
+        <div class="edu-compare-marley">Moderate — light skin under coat ✓</div>
+      </div>
+    </div>`,
+
+  // Treatment 6: Did-You-Know Cards
+  training: () => `
+    <div class="edu-dyk">
+      <div class="edu-dyk-card">
+        <div class="edu-dyk-emoji">🧠</div>
+        <div class="edu-dyk-title">Highly trainable</div>
+        <div class="edu-dyk-text">Cavoodles inherit Poodle intelligence — they rank in the top 10 most trainable breeds. Short 5-min sessions work best.</div>
+      </div>
+      <div class="edu-dyk-card">
+        <div class="edu-dyk-emoji">🍖</div>
+        <div class="edu-dyk-title">Food motivated</div>
+        <div class="edu-dyk-text">Toy Cavoodles respond strongly to treat rewards. Use small, low-calorie training treats to avoid overfeeding.</div>
+      </div>
+      <div class="edu-dyk-card">
+        <div class="edu-dyk-emoji">😰</div>
+        <div class="edu-dyk-title">Sensitive to correction</div>
+        <div class="edu-dyk-text">Harsh tones can cause Cavoodles to shut down. Positive reinforcement is essential — they thrive on praise and consistency.</div>
+      </div>
+      <div class="edu-dyk-card">
+        <div class="edu-dyk-emoji">🏠</div>
+        <div class="edu-dyk-title">Socialisation window</div>
+        <div class="edu-dyk-text">The critical period is 3–14 weeks. Early, gentle exposure to people, sounds, and surfaces builds lifelong confidence.</div>
+      </div>
+      <div class="edu-dyk-card">
+        <div class="edu-dyk-emoji">🔁</div>
+        <div class="edu-dyk-title">Routine lovers</div>
+        <div class="edu-dyk-text">Cavoodles do best with predictable schedules. Consistent feeding, walk, and training times reduce anxiety significantly.</div>
+      </div>
+    </div>`,
+
+  // Treatment 7: Gauge / Level Cards
+  home: () => `
+    <div class="edu-gauges">
+      <div class="edu-gauge-card">
+        <div class="edu-gauge-label">Separation anxiety</div>
+        <div class="edu-gauge-level">High</div>
+        <div class="edu-gauge-bar"><div class="edu-gauge-fill" style="width:85%"></div></div>
+        <div class="edu-gauge-desc">Cavoodles bond deeply — cameras and puzzle feeders help when alone</div>
+      </div>
+      <div class="edu-gauge-card">
+        <div class="edu-gauge-label">Barking tendency</div>
+        <div class="edu-gauge-level">Moderate</div>
+        <div class="edu-gauge-bar"><div class="edu-gauge-fill" style="width:55%"></div></div>
+        <div class="edu-gauge-desc">Alert barkers — white noise or calming aids can help manage triggers</div>
+      </div>
+      <div class="edu-gauge-card">
+        <div class="edu-gauge-label">Crate adaptability</div>
+        <div class="edu-gauge-level">Good</div>
+        <div class="edu-gauge-bar"><div class="edu-gauge-fill" style="width:70%"></div></div>
+        <div class="edu-gauge-desc">Small enclosed spaces feel safe — choose XS/S crates with blankets</div>
+      </div>
+      <div class="edu-gauge-card">
+        <div class="edu-gauge-label">Heat sensitivity</div>
+        <div class="edu-gauge-level">Moderate–High</div>
+        <div class="edu-gauge-bar"><div class="edu-gauge-fill" style="width:65%"></div></div>
+        <div class="edu-gauge-desc">Thick coats trap heat — cooling mats are recommended in summer</div>
+      </div>
+      <div class="edu-gauge-card">
+        <div class="edu-gauge-label">Indoor energy</div>
+        <div class="edu-gauge-level">Medium</div>
+        <div class="edu-gauge-bar"><div class="edu-gauge-fill" style="width:50%"></div></div>
+        <div class="edu-gauge-desc">Playful indoors but settle well — interactive toys channel energy</div>
+      </div>
+    </div>`,
+};
+
+function switchTab(tabKey) {
+  // Reset card ID counter for fresh carousel bindings
+  cardIdCounter = 0;
+  // Update active button
+  tabBtns.forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tab === tabKey);
+  });
+  // Update description
+  descEl.textContent = tabDescriptions[tabKey] || '';
+  // Render educational content block
+  eduEl.innerHTML = eduContent[tabKey] ? eduContent[tabKey]() : '';
+  // Assign vet CTA variants and render products
+  const products = allProducts[tabKey] || [];
+  assignVetCtas(products);
+  carousel.innerHTML = products.map(renderCard).join('');
+  // Reset scroll position
+  carousel.scrollLeft = 0;
+}
+
+// Tab click handlers
+tabBtns.forEach(btn => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+});
+
+// Initialise with first tab
+switchTab('nutrition');
+</script>
+</body>
+</html>
